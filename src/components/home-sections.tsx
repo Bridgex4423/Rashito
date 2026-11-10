@@ -569,7 +569,7 @@ export function TokenSection() {
                 Fixed total supply
               </div>
               <div className="mt-2 font-display text-5xl font-bold sm:text-7xl text-gradient">
-                <Counter to={3000000} duration={1800} />
+                <Counter to={300000000} duration={1800} />
               </div>
               <div className="mt-1 text-muted-foreground">RASH · ERC-20</div>
               <ul className="mt-6 space-y-3 text-sm">

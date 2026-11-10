@@ -114,7 +114,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What is RASH for?",
-    "RASH is the platform's utility token with a fixed supply of 3,000,000. Planned utility includes fee discounts, staking, governance and allowlist access, activated in phases per the roadmap.",
+    "RASH is the platform's utility token with a fixed supply of 300,000,000. Planned utility includes fee discounts, staking, governance and allowlist access, activated in phases per the roadmap.",
   ],
   [
     "What art do I need?",
@@ -196,7 +196,7 @@ function Landing() {
           {[
             { v: <Counter to={10} />, l: "guided steps, idea to mint" },
             { v: <Counter to={6} />, l: "networks supported" },
-            { v: <Counter to={3000000} duration={1800} />, l: "RASH fixed supply" },
+            { v: <Counter to={300000000} duration={1800} />, l: "RASH fixed supply" },
             { v: <>0</>, l: "lines of Solidity to write" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 80}>

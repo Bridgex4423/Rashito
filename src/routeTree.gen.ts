@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DeployTokenRouteImport } from './routes/deploy-token'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as StakingRouteImport } from './routes/staking'
 import { Route as TokenomicsRouteImport } from './routes/tokenomics'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeployTokenRoute = DeployTokenRouteImport.update({
+  id: '/deploy-token',
+  path: '/deploy-token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -68,6 +74,7 @@ const MintChainAddressRoute = MintChainAddressRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/deploy-token': typeof DeployTokenRoute
   '/explore': typeof ExploreRoute
   '/staking': typeof StakingRoute
   '/tokenomics': typeof TokenomicsRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/deploy-token': typeof DeployTokenRoute
   '/explore': typeof ExploreRoute
   '/staking': typeof StakingRoute
   '/tokenomics': typeof TokenomicsRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/deploy-token': typeof DeployTokenRoute
   '/explore': typeof ExploreRoute
   '/staking': typeof StakingRoute
   '/tokenomics': typeof TokenomicsRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dashboard'
+    | '/deploy-token'
     | '/explore'
     | '/staking'
     | '/tokenomics'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/dashboard'
+    | '/deploy-token'
     | '/explore'
     | '/staking'
     | '/tokenomics'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/dashboard'
+    | '/deploy-token'
     | '/explore'
     | '/staking'
     | '/tokenomics'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
+  DeployTokenRoute: typeof DeployTokenRoute
   ExploreRoute: typeof ExploreRoute
   StakingRoute: typeof StakingRoute
   TokenomicsRoute: typeof TokenomicsRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deploy-token': {
+      id: '/deploy-token'
+      path: '/deploy-token'
+      fullPath: '/deploy-token'
+      preLoaderRoute: typeof DeployTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -218,6 +238,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
+  DeployTokenRoute: DeployTokenRoute,
   ExploreRoute: ExploreRoute,
   StakingRoute: StakingRoute,
   TokenomicsRoute: TokenomicsRoute,

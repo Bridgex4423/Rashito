@@ -1,7 +1,7 @@
 import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
 
 /**
- * Deploys the fixed-supply RASH token, minting the full 1,000,000,000 RASH to
+ * Deploys the fixed-supply RASH token, minting the full 300,000,000 RASH to
  * the treasury address of your choice.
  *
  *   npx hardhat ignition deploy ignition/modules/RashitoToken.ts \

@@ -16,6 +16,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { TOKEN_ALLOCATION } from "@/lib/tokenomics";
+import { OFFICIAL_TOKEN, OFFICIAL_TOKEN_IS_LIVE } from "@/lib/official-token";
+import { CHAINS } from "@/lib/types";
 
 export const Route = createFileRoute("/tokenomics")({
   head: () => ({
@@ -23,7 +25,8 @@ export const Route = createFileRoute("/tokenomics")({
       { title: "Tokenomics — Rashito" },
       {
         name: "description",
-        content: "RASH token allocation: 3,000,000 fixed supply, breakdown by bucket, and utility.",
+        content:
+          "RASH token allocation: 300,000,000 fixed supply, breakdown by bucket, and utility.",
       },
       { property: "og:title", content: "Tokenomics — Rashito" },
     ],
@@ -95,7 +98,7 @@ function TokenomicsPage() {
           How RASH's supply is allocated
         </h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          RASH is a fixed-supply utility token: 3,000,000 tokens, minted once at deployment. The
+          RASH is a fixed-supply utility token: 300,000,000 tokens, minted once at deployment. The
           contract has no way to mint beyond that cap - see{" "}
           <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
             contracts/RashitoToken.sol
@@ -109,7 +112,7 @@ function TokenomicsPage() {
             icon={<Coins className="size-4" />}
             data={TOKEN_ALLOCATION}
             colors={TOKEN_COLORS}
-            centerLabel="3,000,000"
+            centerLabel="300,000,000"
           />
           <Card>
             <CardHeader>
@@ -117,7 +120,7 @@ function TokenomicsPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm text-muted-foreground">
               <p>
-                <b className="text-foreground">Fixed supply.</b> 3,000,000 RASH minted once at
+                <b className="text-foreground">Fixed supply.</b> 300,000,000 RASH minted once at
                 deployment. No mint function exists beyond that.
               </p>
               <p>
@@ -129,6 +132,19 @@ function TokenomicsPage() {
                 staking rewards, and marketplace credit - activated per the roadmap in the
                 whitepaper.
               </p>
+              {OFFICIAL_TOKEN_IS_LIVE && (
+                <p>
+                  <b className="text-foreground">Contract.</b>{" "}
+                  <a
+                    className="break-all font-mono text-xs text-primary underline"
+                    href={`${CHAINS.find((c) => c.id === OFFICIAL_TOKEN.chain)?.explorer}/token/${OFFICIAL_TOKEN.address}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {OFFICIAL_TOKEN.address}
+                  </a>
+                </p>
+              )}
               <Button asChild variant="secondary" size="sm" className="mt-2">
                 <Link to="/whitepaper">Read the full whitepaper</Link>
               </Button>
