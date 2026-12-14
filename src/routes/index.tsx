@@ -39,17 +39,17 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rashito — Forge Legends On-Chain" },
+      { title: "Rashito — The Full NFT Studio" },
       {
         name: "description",
         content:
-          "Rashito is an NFT collection creator studio: build layers and traits, generate art, pin to IPFS, deploy contracts and mint — no coding required.",
+          "Rashito is the complete no-code NFT studio: design layered art, set rarity, generate your collection, pin to IPFS, deploy your own contract and mint — all in one place.",
       },
-      { property: "og:title", content: "Rashito — Forge Legends On-Chain" },
+      { property: "og:title", content: "Rashito — The Full NFT Studio" },
       {
         property: "og:description",
         content:
-          "From artwork to on-chain collection in one creative workflow. Layers, rarity, IPFS, deploy, mint.",
+          "The full NFT studio: from artwork to on-chain collection in one workflow. Layers, rarity, generation, IPFS, deploy, mint.",
       },
     ],
   }),
@@ -106,11 +106,11 @@ const TICKER = [
 const FAQ: [string, string][] = [
   [
     "Do I need coding skills?",
-    "No. Rashito handles layering, metadata, storage and contract configuration for you.",
+    "No. Rashito is a complete studio: it handles layering, rarity, generation, metadata, storage, deployment and minting for you.",
   ],
   [
     "What is Rashito Genesis?",
-    "Rashito Genesis is our flagship collection of armored ape samurai, an 800+ piece set built with the same Studio creators use. It is coming soon; mint details will be announced on our channels.",
+    "Rashito Genesis is our flagship collection of armored ape samurai, a 350-piece set built with the same Studio creators use. It is coming soon; mint details will be announced on our channels.",
   ],
   [
     "What is RASH for?",
@@ -156,22 +156,23 @@ function Landing() {
           <div>
             <Reveal>
               <Badge variant="secondary" className="mb-6 gap-2 px-3 py-1.5">
-                <Sparkles className="size-3 text-accent" /> Rashito Genesis · Coming soon
+                <Sparkles className="size-3 text-accent" /> The full NFT studio · No code required
               </Badge>
             </Reveal>
             <Kinetic
               className="text-5xl font-bold leading-[1.02] sm:text-7xl"
-              parts={[{ t: "Forge" }, { t: "legends.", g: true }, { t: "Launch them on-chain." }]}
+              parts={[{ t: "The full" }, { t: "NFT studio.", g: true }, { t: "Idea to on-chain." }]}
             />
             <p className="hero-sub mt-6 max-w-xl text-lg text-muted-foreground">
-              Rashito is the no-code studio for NFT creators, and the home of{" "}
-              <span className="text-foreground">Rashito Genesis</span>, an 800+ piece ape samurai
-              collection powered by the RASH token.
+              Design layered art, set rarity, generate your whole collection, pin it to IPFS, deploy
+              your own ERC-721 contract and mint, all in one studio and signed by your own wallet.
+              Our first collection, <span className="text-foreground">Rashito Genesis</span>, is a
+              350-piece ape samurai set built with it.
             </p>
             <div className="hero-sub mt-8 flex flex-wrap gap-3" style={{ animationDelay: "1.5s" }}>
               <Button asChild size="lg">
                 <Link to="/dashboard">
-                  Launch Creator Studio <ArrowRight />
+                  Open the Studio <ArrowRight />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
@@ -180,7 +181,7 @@ function Landing() {
                 </a>
               </Button>
               <Button asChild size="lg" variant="ghost">
-                <Link to="/tokenomics">RASH tokenomics</Link>
+                <Link to="/explore">Explore collections</Link>
               </Button>
             </div>
           </div>
@@ -194,9 +195,9 @@ function Landing() {
       <section className="border-y border-border/60 bg-card/30">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 md:grid-cols-4">
           {[
-            { v: <Counter to={10} />, l: "guided steps, idea to mint" },
+            { v: <Counter to={10} />, l: "studio steps, idea to mint" },
             { v: <Counter to={6} />, l: "networks supported" },
-            { v: <Counter to={300000000} duration={1800} />, l: "RASH fixed supply" },
+            { v: <Counter to={10000} duration={1800} />, l: "NFTs per collection, max" },
             { v: <>0</>, l: "lines of Solidity to write" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 80}>

@@ -426,8 +426,9 @@ export function GenesisBand() {
               Rashito <span className="text-gradient">Genesis</span>
             </h2>
             <p className="mt-3 max-w-xl text-muted-foreground">
-              An 800+ piece collection of armored ape samurai, built with the same Studio every
-              creator uses. Every piece is a unique, rarity-weighted stack of traits.
+              A 350-piece collection of armored ape samurai, the first collection built with the
+              same Studio every creator uses. Every piece is a unique, rarity-weighted stack of
+              traits.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

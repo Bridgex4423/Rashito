@@ -1,6 +1,6 @@
 # Rashito
 
-Rashito is a no-code NFT collection studio: build layers and traits, set
+Rashito is the full no-code NFT studio: build layers and traits, set
 weighted rarity, generate art, pin it to IPFS, then deploy a real ERC-721
 contract and mint - all signed by your own wallet. It also ships the **RASH**
 utility token (300,000,000 fixed supply) and public Tokenomics and
