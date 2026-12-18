@@ -13,6 +13,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PartnerMarquee } from "@/components/partner-marquee";
+import { GENESIS_OPENSEA_URL } from "@/lib/genesis-links";
 import {
   Accordion,
   AccordionContent,
@@ -110,7 +111,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What is Rashito Genesis?",
-    "Rashito Genesis is our flagship collection of armored ape samurai, a 350-piece set built with the same Studio creators use. It is coming soon; mint details will be announced on our channels.",
+    "Rashito Genesis is our flagship collection of armored ape samurai, a 350-piece set built with the same Studio creators use. It is live on Base and listed on OpenSea at opensea.io/collection/rashito-genesis.",
   ],
   [
     "What is RASH for?",
@@ -166,8 +167,16 @@ function Landing() {
             <p className="hero-sub mt-6 max-w-xl text-lg text-muted-foreground">
               Design layered art, set rarity, generate your whole collection, pin it to IPFS, deploy
               your own ERC-721 contract and mint, all in one studio and signed by your own wallet.
-              Our first collection, <span className="text-foreground">Rashito Genesis</span>, is a
-              350-piece ape samurai set built with it.
+              Our first collection,{" "}
+              <a
+                href={GENESIS_OPENSEA_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-foreground underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
+              >
+                Rashito Genesis
+              </a>
+              , is a 350-piece ape samurai set built with it, live on OpenSea.
             </p>
             <div className="hero-sub mt-8 flex flex-wrap gap-3" style={{ animationDelay: "1.5s" }}>
               <Button asChild size="lg">

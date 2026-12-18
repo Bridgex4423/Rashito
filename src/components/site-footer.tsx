@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Github, MessageCircle, Send, Twitter } from "lucide-react";
 import { Logo, NAV_LINKS } from "@/components/site-header";
+import { GENESIS_OPENSEA_URL } from "@/lib/genesis-links";
 import { SOCIAL_LINKS } from "@/lib/social";
 
 const SOCIAL_ICONS = [
@@ -23,6 +24,14 @@ export function SiteFooter() {
           ))}
         </nav>
         <div className="flex items-center gap-4">
+          <a
+            href={GENESIS_OPENSEA_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-foreground"
+          >
+            Genesis on OpenSea
+          </a>
           {SOCIAL_ICONS.filter((s) => s.href).map(({ key, href, label, Icon }) => (
             <a
               key={key}

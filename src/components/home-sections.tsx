@@ -13,6 +13,7 @@ import {
   type Combo,
   type LayerKey,
 } from "@/lib/genesis-art";
+import { GENESIS_EXPLORER_URL, GENESIS_OPENSEA_URL } from "@/lib/genesis-links";
 import { TOKEN_ALLOCATION } from "@/lib/tokenomics";
 
 const reduced = () =>
@@ -434,8 +435,13 @@ export function GenesisBand() {
           <div className="flex flex-wrap items-center gap-3">
             <Badge className="gap-2 px-3 py-1.5">
               <span className="size-1.5 animate-pulse rounded-full bg-primary-foreground" />
-              Coming soon
+              Live on OpenSea
             </Badge>
+            <Button asChild>
+              <a href={GENESIS_OPENSEA_URL} target="_blank" rel="noreferrer">
+                Buy on OpenSea <ArrowUpRight />
+              </a>
+            </Button>
             <Button asChild variant="secondary">
               <Link to="/explore">
                 Explore collections <ArrowUpRight />
@@ -449,8 +455,16 @@ export function GenesisBand() {
         <Ticker items={row2} reverse />
       </div>
       <p className="mx-auto mt-8 max-w-7xl px-4 text-xs text-muted-foreground">
-        Preview art from the Genesis trait pack. Final traits, supply and mint details may change
-        and will be announced on our channels.
+        350 minted on Base, listed on OpenSea. Contract:{" "}
+        <a
+          href={GENESIS_EXPLORER_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="font-mono underline hover:text-foreground"
+        >
+          view on BaseScan
+        </a>
+        . Previews shown here are sample combinations from the Genesis trait pack.
       </p>
     </section>
   );
